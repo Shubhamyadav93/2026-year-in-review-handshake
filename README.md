@@ -35,21 +35,4 @@ python3 -m http.server 4173
 
 Then visit `http://localhost:4173`.
 
----
-
-## Deploy Free (Zero Config)
-
-### Option 1: Vercel (Free Tier)
-1. Push this folder to a GitHub repository (or install the Vercel CLI: `npm i -g vercel`).
-2. Run `vercel` in the project directory (or import the repo in the Vercel dashboard with **Framework Preset: Other** and empty build command).
-3. Your live `*.vercel.app` URL is ready in seconds.
-
-### Option 2: Netlify (Free Tier / Drag & Drop)
-1. Open [app.netlify.com/drop](https://app.netlify.com/drop) and drag the project folder directly onto the page — **or** connect your GitHub repository with an empty build command and publish directory `.`.
-2. Netlify serves `index.html` automatically over HTTPS.
-
-### Option 3: GitHub Pages (Free)
-1. Push `index.html`, `styles.css`, `app.js`, and `README.md` to your GitHub repository's `main` branch.
-2. Open **Settings → Pages → Build and deployment**.
-3. Select **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
-4. Your site publishes at `https://<your-username>.github.io/<repo-name>/`.
+--- 
