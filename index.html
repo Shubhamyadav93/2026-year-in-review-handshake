@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026: My Year in Code &amp; AI — Yadav Shubham Dashrath</title>
+  <meta
+    name="description"
+    content="Interactive 2026 Year in Review landing experience for Yadav Shubham Dashrath — AI/ML &amp; AI Developer from India. Fullstack workflows, self-correcting agentic RAG, debugging craft, and rubric-based AI evaluation."
+  />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content="2026: My Year in Code &amp; AI — Yadav Shubham Dashrath" />
+  <meta
+    property="og:description"
+    content="A year of building, learning, and leveling up — interactive 2026 Year in Review by Yadav Shubham Dashrath."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%238b5cf6' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23a3e635'%3E26%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. Top Chapter Progress Bar + Prev/Next Controls -->
+  <header class="chapter-header" id="top-nav">
+    <div class="top-progress-track" aria-hidden="true">
+      <div class="top-progress-fill" id="top-progress-fill"></div>
+    </div>
+
+    <div class="container header-inner">
+      <div class="header-top-row">
+        <a href="#hero" class="brand-badge" aria-label="2026 Year in Review — Back to Opening">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-year">2026</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-name">SHUBHAM</span>
+        </a>
+
+        <div class="chapter-status" aria-live="polite">
+          <span class="chapter-counter" id="chapter-counter">1/6</span>
+          <span class="chapter-name" id="chapter-name">Opening</span>
+        </div>
+
+        <button
+          type="button"
+          class="snapshot-trigger-btn"
+          id="open-snapshot-btn"
+          aria-haspopup="dialog"
+          aria-controls="snapshot-drawer"
+          aria-expanded="false"
+          aria-label="Open Recruiter / Judge Snapshot"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span class="snapshot-label-full">Recruiter / Judge Snapshot</span>
+          <span class="snapshot-label-short">Snapshot</span>
+        </button>
+      </div>
+
+      <nav class="header-rail-row" aria-label="Chapter progress navigation">
+        <button
+          type="button"
+          class="nav-step-btn"
+          id="prev-chapter-btn"
+          aria-label="Previous chapter"
+          disabled
+        >
+          <span aria-hidden="true">←</span>
+          <span>Prev</span>
+        </button>
+
+        <ol class="chapter-rail" id="chapter-rail">
+          <li>
+            <button
+              type="button"
+              class="rail-dot is-active"
+              data-chapter-jump="1"
+              title="01 · Opening"
+              aria-label="Chapter 1 of 6: Opening"
+              aria-current="step"
+            >
+              <span class="rail-dot-bar"></span>
+              <span class="rail-dot-label">01</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="rail-dot"
+              data-chapter-jump="2"
+              title="02 · Builds"
+              aria-label="Chapter 2 of 6: Builds"
+            >
+              <span class="rail-dot-bar"></span>
+              <span class="rail-dot-label">02</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="rail-dot"
+              data-chapter-jump="3"
+              title="03 · Craft &amp; Evaluation"
+              aria-label="Chapter 3 of 6: Craft &amp; Evaluation"
+            >
+              <span class="rail-dot-bar"></span>
+              <span class="rail-dot-label">03</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="rail-dot"
+              data-chapter-jump="4"
+              title="04 · Top Vote"
+              aria-label="Chapter 4 of 6: Top Vote"
+            >
+              <span class="rail-dot-bar"></span>
+              <span class="rail-dot-label">04</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="rail-dot"
+              data-chapter-jump="5"
+              title="05 · Cover Preview"
+              aria-label="Chapter 5 of 6: Cover Preview"
+            >
+              <span class="rail-dot-bar"></span>
+              <span class="rail-dot-label">05</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="rail-dot"
+              data-chapter-jump="6"
+              title="06 · 2027 Ahead"
+              aria-label="Chapter 6 of 6: 2027 Ahead"
+            >
+              <span class="rail-dot-bar"></span>
+              <span class="rail-dot-label">06</span>
+            </button>
+          </li>
+        </ol>
+
+        <button
+          type="button"
+          class="nav-step-btn"
+          id="next-chapter-btn"
+          aria-label="Next chapter"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero / Opening Screen -->
+    <section
+      id="hero"
+      class="section hero-section chapter-anchor"
+      data-chapter="1"
+      data-chapter-title="Opening"
+      aria-labelledby="hero-title"
+    >
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="glow glow-violet"></div>
+        <div class="glow glow-cyan"></div>
+        <div class="glow glow-lime"></div>
+        <svg class="hero-wave" viewBox="0 0 1200 220" preserveAspectRatio="none">
+          <path
+            d="M0,140 C180,60 320,210 520,120 C720,30 880,190 1200,90"
+            fill="none"
+            stroke="url(#waveGrad)"
+            stroke-width="2.5"
+            stroke-opacity="0.45"
+          />
+          <path
+            d="M0,170 C240,100 420,40 660,145 C890,235 1040,115 1200,130"
+            fill="none"
+            stroke="url(#waveGradAlt)"
+            stroke-width="1.5"
+            stroke-opacity="0.35"
+          />
+          <defs>
+            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b5cf6" />
+              <stop offset="50%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#a3e635" />
+            </linearGradient>
+            <linearGradient id="waveGradAlt" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a3e635" />
+              <stop offset="50%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-eyebrow-wrap">
+          <p class="hero-eyebrow">
+            <span class="live-pulse" aria-hidden="true"></span>
+            <span>Yadav Shubham Dashrath · AI/ML &amp; AI Developer · India</span>
+          </p>
+          <span class="edition-chip">WRAPPED EDITION · 2026</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          2026: My Year in <span class="gradient-text">Code &amp; AI</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          A year of building, learning, and leveling up — by Shubham
+        </p>
+
+        <ul class="hero-pills" aria-label="2026 core highlights">
+          <li class="stat-pill stat-pill-violet">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>4 Core Tracks</span>
+          </li>
+          <li class="stat-pill stat-pill-cyan">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Interactive RAG &amp; Fullstack</span>
+          </li>
+          <li class="stat-pill stat-pill-lime">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>AI Evaluation</span>
+          </li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="#highlights" class="btn btn-primary" id="start-recap-btn">
+            <span>Start the Recap</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="hero-snapshot-btn"
+            aria-haspopup="dialog"
+            aria-controls="snapshot-drawer"
+          >
+            <span>Recruiter / Judge Snapshot</span>
+          </button>
+        </div>
+
+        <div class="telemetry-grid" aria-label="2026 summary metrics">
+          <article class="telemetry-card">
+            <p class="telemetry-value" data-count-to="4" data-pad="2">04</p>
+            <p class="telemetry-label">Core Tracks Shipped</p>
+            <p class="telemetry-meta">Fullstack · RAG · Debugging · Eval</p>
+          </article>
+          <article class="telemetry-card">
+            <p class="telemetry-value" data-count-to="2" data-pad="2">02</p>
+            <p class="telemetry-label">Flagship Workflows</p>
+            <p class="telemetry-meta">Digital ToDo &amp; Dispute Resolution</p>
+          </article>
+          <article class="telemetry-card">
+            <p class="telemetry-value" data-count-to="6" data-pad="2">06</p>
+            <p class="telemetry-label">Interactive Chapters</p>
+            <p class="telemetry-meta">Problem → Solution → Outcome</p>
+          </article>
+          <article class="telemetry-card">
+            <p class="telemetry-value" data-count-to="100" data-suffix="%">100%</p>
+            <p class="telemetry-label">Browser-Local State</p>
+            <p class="telemetry-meta">Zero trackers · Instant persistence</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Highlights / Moments (4 full-width striking cards) -->
+    <section
+      id="highlights"
+      class="section highlights-section"
+      aria-labelledby="highlights-heading"
+    >
+      <div class="container">
+        <div
+          class="section-header chapter-anchor"
+          id="chapter-builds-marker"
+          data-chapter="2"
+          data-chapter-title="Builds"
+        >
+          <div class="section-header-copy">
+            <p class="section-eyebrow">CHAPTERS 02 &amp; 03 // 2026 TRACKLIST</p>
+            <h2 id="highlights-heading" class="section-title">
+              Four Moments That Shaped My Craft
+            </h2>
+            <p class="section-desc">
+              Each track breaks down the real engineering <strong>Problem → Solution → Outcome</strong>.
+              Tap any card to flip and reveal the <strong>Lesson Learned</strong>.
+            </p>
+          </div>
+          <div class="section-header-actions">
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              id="toggle-all-flips-btn"
+              aria-pressed="false"
+            >
+              Reveal All Lessons ↻
+            </button>
+          </div>
+        </div>
+
+        <div class="highlights-stack">
+          <!-- Card 1: Fullstack Momentum -->
+          <article
+            class="flip-card highlight-card"
+            id="highlight-1"
+            data-accent="violet"
+            data-flipped="false"
+          >
+            <div class="flip-card-inner">
+              <div class="card-face card-face-front">
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">TRACK 01</span>
+                    <span class="track-category">Fullstack Workflows</span>
+                  </div>
+                  <div class="card-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="4" width="18" height="6" rx="2" />
+                      <rect x="3" y="14" width="18" height="6" rx="2" />
+                      <path d="M7 7h.01M7 17h.01M11 7h6M11 17h4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="card-headline-block">
+                  <h3 class="card-title">Fullstack Momentum</h3>
+                  <p class="card-subtitle">
+                    Modern Digital ToDo App &amp; Marketplace Dispute Resolution Workflows
+                  </p>
+                </div>
+
+                <div class="pso-grid">
+                  <div class="pso-item">
+                    <span class="pso-badge">Problem</span>
+                    <p>
+                      Daily task tracking and multi-party marketplace disputes often stall when UI states,
+                      transitions, and ownership paths feel fragmented or ambiguous.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Solution</span>
+                    <p>
+                      Built a crisp Modern Digital ToDo App alongside structured Marketplace Dispute Resolution
+                      workflows — connecting clean interactive screens with predictable backend logic.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Outcome</span>
+                    <p>
+                      Faster task velocity, clear end-to-end dispute state transitions from intake to closure,
+                      and stronger confidence shipping fullstack systems.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Focus technologies">
+                    <li>Modern ToDo UX</li>
+                    <li>Dispute Workflows</li>
+                    <li>State Transitions</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn"
+                    data-flip-trigger
+                    aria-pressed="false"
+                  >
+                    <span>Flip for Lesson Learned</span>
+                    <span aria-hidden="true">↻</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-face card-face-back" aria-hidden="true" inert>
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">LESSON LEARNED // TRACK 01</span>
+                    <span class="track-category">Fullstack Momentum</span>
+                  </div>
+                  <span class="lesson-badge">TAKEAWAY</span>
+                </div>
+
+                <div class="lesson-body">
+                  <blockquote class="lesson-quote">
+                    “Great fullstack engineering isn’t just moving CRUD data — it’s modeling clear state
+                    machines so neither users nor disputes ever get trapped in limbo.”
+                  </blockquote>
+                  <p class="lesson-detail">
+                    Designing explicit workflow transitions first made UI feedback sharper, edge cases obvious,
+                    and product iteration dramatically faster across both productivity and marketplace flows.
+                  </p>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Key lessons">
+                    <li>Explicit State Design</li>
+                    <li>User-First Flows</li>
+                    <li>End-to-End Ownership</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn flip-btn-back"
+                    data-flip-trigger
+                    aria-pressed="true"
+                  >
+                    <span>Back to Case Study</span>
+                    <span aria-hidden="true">↺</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Diving Deep into AI & RAG -->
+          <article
+            class="flip-card highlight-card"
+            id="highlight-2"
+            data-accent="cyan"
+            data-flipped="false"
+          >
+            <div class="flip-card-inner">
+              <div class="card-face card-face-front">
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">TRACK 02</span>
+                    <span class="track-category">Agentic AI &amp; Retrieval</span>
+                  </div>
+                  <div class="card-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="11" cy="11" r="6" />
+                      <path d="M20 20l-4.2-4.2" stroke-linecap="round" />
+                      <path d="M11 8v6M8 11h6" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="card-headline-block">
+                  <h3 class="card-title">Diving Deep into AI &amp; RAG</h3>
+                  <p class="card-subtitle">
+                    <code>self-correcting-agentic-rag</code> &amp; Conversational RAG UI
+                  </p>
+                </div>
+
+                <div class="pso-grid">
+                  <div class="pso-item">
+                    <span class="pso-badge">Problem</span>
+                    <p>
+                      Single-pass RAG hallucinates when initial document retrieval misses the mark, while
+                      rigid keyword inputs hide the conversational power of AI search.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Solution</span>
+                    <p>
+                      Engineered <code>self-correcting-agentic-rag</code> with iterative relevance grading and
+                      query rewriting, wrapped in a sleek Conversational RAG UI experience.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Outcome</span>
+                    <p>
+                      Higher grounded accuracy via autonomous self-correction loops and a responsive search
+                      interface that feels natural from the very first query.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Focus technologies">
+                    <li>self-correcting-agentic-rag</li>
+                    <li>Query Refinement</li>
+                    <li>Conversational UI</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn"
+                    data-flip-trigger
+                    aria-pressed="false"
+                  >
+                    <span>Flip for Lesson Learned</span>
+                    <span aria-hidden="true">↻</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-face card-face-back" aria-hidden="true" inert>
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">LESSON LEARNED // TRACK 02</span>
+                    <span class="track-category">Diving Deep into AI &amp; RAG</span>
+                  </div>
+                  <span class="lesson-badge">TAKEAWAY</span>
+                </div>
+
+                <div class="lesson-body">
+                  <blockquote class="lesson-quote">
+                    “Retrieval quality defines LLM reliability — letting an agent critique weak evidence and
+                    rewrite its own search query outperforms endless prompt tweaking.”
+                  </blockquote>
+                  <p class="lesson-detail">
+                    Pairing agentic self-correction loops with a clean conversational interface
+                    taught me that great AI UX makes complex retrieval feel effortless.
+                  </p>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Key lessons">
+                    <li>Agentic Feedback Loops</li>
+                    <li>Grounded Context</li>
+                    <li>Conversational UX</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn flip-btn-back"
+                    data-flip-trigger
+                    aria-pressed="true"
+                  >
+                    <span>Back to Case Study</span>
+                    <span aria-hidden="true">↺</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 3 Marker (Craft & Evaluation) -->
+          <div
+            class="chapter-subdivider chapter-anchor"
+            id="chapter-craft-marker"
+            data-chapter="3"
+            data-chapter-title="Craft &amp; Eval"
+          >
+            <span class="subdivider-pill">CHAPTER 03 // RESILIENCE &amp; EVALUATION RIGOR</span>
+            <span class="subdivider-line" aria-hidden="true"></span>
+          </div>
+
+          <!-- Card 3: Debugging & Persistence -->
+          <article
+            class="flip-card highlight-card"
+            id="highlight-3"
+            data-accent="lime"
+            data-flipped="false"
+          >
+            <div class="flip-card-inner">
+              <div class="card-face card-face-front">
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">TRACK 03</span>
+                    <span class="track-category">Systems &amp; Test Craft</span>
+                  </div>
+                  <div class="card-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.5 1.5 0 1 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1 2.2-2.2z" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="card-headline-block">
+                  <h3 class="card-title">Debugging &amp; Persistence</h3>
+                  <p class="card-subtitle">
+                    CORS Policies, Backend Configs, Callbacks &amp; <code>pytest</code> Suppressions
+                  </p>
+                </div>
+
+                <div class="pso-grid">
+                  <div class="pso-item">
+                    <span class="pso-badge">Problem</span>
+                    <p>
+                      Blocked CORS preflights, subtle backend config mismatches, tricky callback timing, and
+                      noisy <code>pytest</code> warning suppressions can stall real builds before launch.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Solution</span>
+                    <p>
+                      Traced HTTP origin headers systematically, standardized environment configuration loading,
+                      untangled callback flow, and audited <code>pytest</code> suppressions cleanly.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Outcome</span>
+                    <p>
+                      Dependable frontend-to-backend integration, trustworthy automated test feedback, and calm,
+                      root-cause debugging discipline under tight timelines.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Focus technologies">
+                    <li>CORS &amp; Preflight</li>
+                    <li>Backend Configs</li>
+                    <li>Callbacks &amp; pytest</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn"
+                    data-flip-trigger
+                    aria-pressed="false"
+                  >
+                    <span>Flip for Lesson Learned</span>
+                    <span aria-hidden="true">↻</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-face card-face-back" aria-hidden="true" inert>
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">LESSON LEARNED // TRACK 03</span>
+                    <span class="track-category">Debugging &amp; Persistence</span>
+                  </div>
+                  <span class="lesson-badge">TAKEAWAY</span>
+                </div>
+
+                <div class="lesson-body">
+                  <blockquote class="lesson-quote">
+                    “Every stubborn config error is a disguised masterclass in how the stack actually works —
+                    staying persistent beats blind trial-and-error every single time.”
+                  </blockquote>
+                  <p class="lesson-detail">
+                    Inspecting raw preflight headers, config precedence, callback execution order, and test
+                    runner warnings built lasting engineering intuition that speeds up every future project.
+                  </p>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Key lessons">
+                    <li>Root-Cause Instinct</li>
+                    <li>Clean Test Signal</li>
+                    <li>Zero-Guesswork Ops</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn flip-btn-back"
+                    data-flip-trigger
+                    aria-pressed="true"
+                  >
+                    <span>Back to Case Study</span>
+                    <span aria-hidden="true">↺</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Stepping into AI Evaluation -->
+          <article
+            class="flip-card highlight-card"
+            id="highlight-4"
+            data-accent="spectrum"
+            data-flipped="false"
+          >
+            <div class="flip-card-inner">
+              <div class="card-face card-face-front">
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">TRACK 04</span>
+                    <span class="track-category">AI Quality &amp; Rubrics</span>
+                  </div>
+                  <div class="card-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="card-headline-block">
+                  <h3 class="card-title">Stepping into AI Evaluation</h3>
+                  <p class="card-subtitle">
+                    Identity Verification &amp; Rubric-Based AI Evaluation via Handshake AI &amp; Rubrics Academy
+                  </p>
+                </div>
+
+                <div class="pso-grid">
+                  <div class="pso-item">
+                    <span class="pso-badge">Problem</span>
+                    <p>
+                      Fluent AI responses often mask subtle reasoning gaps, missing constraints, or factual
+                      drift without structured grading standards and verified evaluator rigor.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Solution</span>
+                    <p>
+                      Completed identity verification and mastered structured, rubric-based AI evaluation
+                      criteria through Handshake AI &amp; Rubrics Academy.
+                    </p>
+                  </div>
+                  <div class="pso-item">
+                    <span class="pso-badge">Outcome</span>
+                    <p>
+                      Sharpened objective model judgment — spotting subtle failure modes and bringing strict
+                      rubric thinking directly back into my own AI development.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Focus areas">
+                    <li>Handshake AI</li>
+                    <li>Rubrics Academy</li>
+                    <li>Verified Evaluation</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn"
+                    data-flip-trigger
+                    aria-pressed="false"
+                  >
+                    <span>Flip for Lesson Learned</span>
+                    <span aria-hidden="true">↻</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-face card-face-back" aria-hidden="true" inert>
+                <div class="card-top-meta">
+                  <div class="track-identity">
+                    <span class="track-num">LESSON LEARNED // TRACK 04</span>
+                    <span class="track-category">Stepping into AI Evaluation</span>
+                  </div>
+                  <span class="lesson-badge">TAKEAWAY</span>
+                </div>
+
+                <div class="lesson-body">
+                  <blockquote class="lesson-quote">
+                    “Once you evaluate AI outputs against strict, unforgiving rubrics, you stop accepting
+                    ‘good enough’ demos and start engineering verifiable AI systems.”
+                  </blockquote>
+                  <p class="lesson-detail">
+                    Handshake AI &amp; Rubrics Academy bridged my builder mindset with evaluator rigor —
+                    teaching me how crisp criteria expose blind spots before users ever encounter them.
+                  </p>
+                </div>
+
+                <div class="card-footer-bar">
+                  <ul class="tech-tags" aria-label="Key lessons">
+                    <li>Rubric Precision</li>
+                    <li>Failure-Mode Radar</li>
+                    <li>Builder × Evaluator</li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="flip-btn flip-btn-back"
+                    data-flip-trigger
+                    aria-pressed="true"
+                  >
+                    <span>Back to Case Study</span>
+                    <span aria-hidden="true">↺</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Highlight Vote (localStorage) -->
+    <section
+      id="vote"
+      class="section vote-section chapter-anchor"
+      data-chapter="4"
+      data-chapter-title="Top Vote"
+      aria-labelledby="vote-heading"
+    >
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <p class="section-eyebrow">CHAPTER 04 // INTERACTIVE POLL</p>
+            <h2 id="vote-heading" class="section-title">Which 2026 Highlight Stood Out Most?</h2>
+            <p class="section-desc">
+              Tap to vote for the tracks that resonated most — live percentages animate smoothly and persist
+              automatically in <code>localStorage</code>.
+            </p>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-votes-btn">
+              Reset Votes
+            </button>
+          </div>
+        </div>
+
+        <div class="vote-summary-bar" aria-live="polite">
+          <div class="vote-stat-chip">
+            <span class="vote-stat-label">Total Votes</span>
+            <strong class="vote-stat-value" id="total-votes-count">0</strong>
+          </div>
+          <div class="vote-stat-chip">
+            <span class="vote-stat-label">Leading Highlight</span>
+            <strong class="vote-stat-value" id="top-pick-label">Cast the first vote</strong>
+          </div>
+        </div>
+
+        <div class="vote-grid" id="vote-grid">
+          <article class="vote-card" data-vote-card="fullstack" data-accent="violet">
+            <div class="vote-card-top">
+              <div>
+                <span class="vote-track">01 · FULLSTACK</span>
+                <h3 class="vote-title">Fullstack Momentum</h3>
+                <p class="vote-sub">Modern ToDo App &amp; Dispute Workflows</p>
+              </div>
+              <button type="button" class="vote-btn" data-vote-id="fullstack">
+                Tap to vote
+              </button>
+            </div>
+            <div class="vote-meter-row">
+              <div class="vote-meter-track" aria-hidden="true">
+                <div class="vote-meter-fill" data-vote-bar="fullstack"></div>
+              </div>
+              <div class="vote-numbers">
+                <span class="vote-pct" data-vote-pct="fullstack">0%</span>
+                <span class="vote-count" data-vote-count="fullstack">0 votes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="vote-card" data-vote-card="rag" data-accent="cyan">
+            <div class="vote-card-top">
+              <div>
+                <span class="vote-track">02 · AI &amp; RAG</span>
+                <h3 class="vote-title">Diving Deep into AI &amp; RAG</h3>
+                <p class="vote-sub">self-correcting-agentic-rag &amp; Chat UI</p>
+              </div>
+              <button type="button" class="vote-btn" data-vote-id="rag">
+                Tap to vote
+              </button>
+            </div>
+            <div class="vote-meter-row">
+              <div class="vote-meter-track" aria-hidden="true">
+                <div class="vote-meter-fill" data-vote-bar="rag"></div>
+              </div>
+              <div class="vote-numbers">
+                <span class="vote-pct" data-vote-pct="rag">0%</span>
+                <span class="vote-count" data-vote-count="rag">0 votes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="vote-card" data-vote-card="debugging" data-accent="lime">
+            <div class="vote-card-top">
+              <div>
+                <span class="vote-track">03 · SYSTEMS CRAFT</span>
+                <h3 class="vote-title">Debugging &amp; Persistence</h3>
+                <p class="vote-sub">CORS, Configs, Callbacks &amp; pytest</p>
+              </div>
+              <button type="button" class="vote-btn" data-vote-id="debugging">
+                Tap to vote
+              </button>
+            </div>
+            <div class="vote-meter-row">
+              <div class="vote-meter-track" aria-hidden="true">
+                <div class="vote-meter-fill" data-vote-bar="debugging"></div>
+              </div>
+              <div class="vote-numbers">
+                <span class="vote-pct" data-vote-pct="debugging">0%</span>
+                <span class="vote-count" data-vote-count="debugging">0 votes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="vote-card" data-vote-card="evaluation" data-accent="spectrum">
+            <div class="vote-card-top">
+              <div>
+                <span class="vote-track">04 · AI EVALUATION</span>
+                <h3 class="vote-title">Stepping into AI Evaluation</h3>
+                <p class="vote-sub">Handshake AI &amp; Rubrics Academy</p>
+              </div>
+              <button type="button" class="vote-btn" data-vote-id="evaluation">
+                Tap to vote
+              </button>
+            </div>
+            <div class="vote-meter-row">
+              <div class="vote-meter-track" aria-hidden="true">
+                <div class="vote-meter-fill" data-vote-bar="evaluation"></div>
+              </div>
+              <div class="vote-numbers">
+                <span class="vote-pct" data-vote-pct="evaluation">0%</span>
+                <span class="vote-count" data-vote-count="evaluation">0 votes</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Submission Cover Preview Strip -->
+    <section
+      id="cover"
+      class="section cover-section chapter-anchor"
+      data-chapter="5"
+      data-chapter-title="Cover Card"
+      aria-labelledby="cover-heading"
+    >
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <p class="section-eyebrow">CHAPTER 05 // SUBMISSION COVER STUDIO</p>
+            <h2 id="cover-heading" class="section-title">Cover Card Preview &amp; Export</h2>
+            <p class="section-desc">
+              Framed cleanly for competition submission screenshots (16:9 or 1200×630). Download as a crisp
+              PNG or print directly to PDF.
+            </p>
+          </div>
+        </div>
+
+        <div class="cover-controls" role="toolbar" aria-label="Cover preview controls">
+          <div class="ratio-toggle" role="group" aria-label="Frame aspect ratio">
+            <button
+              type="button"
+              class="chip-btn is-active"
+              data-cover-ratio="16-9"
+              aria-pressed="true"
+            >
+              16:9 Badge Frame
+            </button>
+            <button
+              type="button"
+              class="chip-btn"
+              data-cover-ratio="1200-630"
+              aria-pressed="false"
+            >
+              1200×630 OG Frame
+            </button>
+          </div>
+
+          <div class="cover-export-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="download-cover-btn">
+              Download PNG Cover
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="print-cover-btn">
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="cover-stage">
+          <div
+            class="submission-cover-card ratio-16-9"
+            id="submission-cover-card"
+            aria-label="2026 Year in Review submission cover card"
+          >
+            <div class="cover-bg-mesh" aria-hidden="true"></div>
+            <div class="cover-grid-lines" aria-hidden="true"></div>
+
+            <div class="cover-inner">
+              <div class="cover-top-bar">
+                <span class="cover-badge">2026 YEAR IN REVIEW</span>
+                <span class="cover-role-pill">AI/ML &amp; AI DEVELOPER · INDIA</span>
+              </div>
+
+              <div class="cover-center">
+                <p class="cover-author">YADAV SHUBHAM DASHRATH</p>
+                <h3 class="cover-headline">
+                  2026: My Year in <span class="gradient-text">Code &amp; AI</span>
+                </h3>
+                <p class="cover-tagline">
+                  A year of building, learning, and leveling up — from Fullstack &amp; Agentic RAG to Rubric-Based AI Evaluation.
+                </p>
+              </div>
+
+              <div class="cover-bottom-bar">
+                <ul class="cover-track-chips" aria-label="Featured tracks on cover">
+                  <li class="cover-chip chip-violet">01 Fullstack</li>
+                  <li class="cover-chip chip-cyan">02 Agentic RAG</li>
+                  <li class="cover-chip chip-lime">03 Debugging</li>
+                  <li class="cover-chip chip-spectrum">04 AI Evaluation</li>
+                </ul>
+                <span class="cover-seal">2026 → 2027</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Closing Screen -->
+    <section
+      id="closing"
+      class="section closing-section chapter-anchor"
+      data-chapter="6"
+      data-chapter-title="2027 Ahead"
+      aria-labelledby="closing-heading"
+    >
+      <div class="container">
+        <div class="closing-card">
+          <div class="closing-glow" aria-hidden="true"></div>
+          <p class="section-eyebrow">CHAPTER 06 // ONWARD</p>
+          <h2 id="closing-heading" class="closing-title">
+            Here’s to building even bigger in <span class="gradient-text">2027.</span>
+          </h2>
+          <p class="closing-subtitle">
+            Taking every fullstack lesson, self-correcting RAG loop, debugging breakthrough, and rubric-level
+            AI evaluation standard forward into the next chapter.
+          </p>
+
+          <div class="closing-actions">
+            <button type="button" class="btn btn-primary" id="share-link-btn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              <span>Share / Copy Link</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="closing-snapshot-btn"
+              aria-haspopup="dialog"
+              aria-controls="snapshot-drawer"
+            >
+              <span>Recruiter / Judge Snapshot</span>
+            </button>
+            <a href="#hero" class="btn btn-ghost" id="replay-recap-btn">
+              <span>Back to Top ↑</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>2026 Year in Review · Yadav Shubham Dashrath (India)</p>
+      <p class="footer-note">Built with zero external trackers &amp; local-first persistence.</p>
+    </div>
+  </footer>
+
+  <!-- Recruiter / Judge Snapshot Drawer -->
+  <div class="drawer-backdrop" id="snapshot-backdrop" aria-hidden="true"></div>
+  <aside
+    id="snapshot-drawer"
+    class="snapshot-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="snapshot-title"
+    aria-hidden="true"
+    inert
+  >
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">EXECUTIVE BRIEF // 30-SEC VIEW</p>
+        <h2 id="snapshot-title" class="drawer-title">Recruiter / Judge Snapshot</h2>
+      </div>
+      <button
+        type="button"
+        class="drawer-close-btn"
+        id="close-snapshot-btn"
+        aria-label="Close Recruiter / Judge Snapshot"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="snapshot-profile">
+        <div class="snapshot-avatar" aria-hidden="true">YS</div>
+        <div>
+          <h3 class="snapshot-name">Yadav Shubham Dashrath</h3>
+          <p class="snapshot-role">AI/ML &amp; AI Developer · India</p>
+        </div>
+      </div>
+
+      <p class="snapshot-summary">
+        Builder-evaluator profile combining end-to-end fullstack product workflows, self-correcting
+        agentic RAG architectures, protocol-level debugging resilience, and verified rubric-based AI
+        evaluation rigor.
+      </p>
+
+      <div class="snapshot-section">
+        <h4 class="snapshot-heading">2026 Impact Matrix (Problem → Solution → Outcome)</h4>
+        <ul class="snapshot-matrix">
+          <li class="matrix-item matrix-violet">
+            <div class="matrix-top">
+              <strong>01 · Fullstack Momentum</strong>
+              <button type="button" class="matrix-jump" data-jump-target="#highlight-1">View Card →</button>
+            </div>
+            <p>Modern Digital ToDo App &amp; Marketplace Dispute Resolution workflows with explicit state design.</p>
+          </li>
+          <li class="matrix-item matrix-cyan">
+            <div class="matrix-top">
+              <strong>02 · Diving Deep into AI &amp; RAG</strong>
+              <button type="button" class="matrix-jump" data-jump-target="#highlight-2">View Card →</button>
+            </div>
+            <p><code>self-correcting-agentic-rag</code> + Conversational RAG UI for grounded, iterative retrieval.</p>
+          </li>
+          <li class="matrix-item matrix-lime">
+            <div class="matrix-top">
+              <strong>03 · Debugging &amp; Persistence</strong>
+              <button type="button" class="matrix-jump" data-jump-target="#highlight-3">View Card →</button>
+            </div>
+            <p>Resolved CORS policies, backend configs, async callbacks, and <code>pytest</code> suppressions cleanly.</p>
+          </li>
+          <li class="matrix-item matrix-spectrum">
+            <div class="matrix-top">
+              <strong>04 · Stepping into AI Evaluation</strong>
+              <button type="button" class="matrix-jump" data-jump-target="#highlight-4">View Card →</button>
+            </div>
+            <p>Identity verification &amp; rubric-based AI evaluation via Handshake AI &amp; Rubrics Academy.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="snapshot-section">
+        <h4 class="snapshot-heading">Core Engineering Signal</h4>
+        <div class="snapshot-tags">
+          <span>Fullstack State Workflows</span>
+          <span>Agentic RAG Loops</span>
+          <span>Conversational AI UI</span>
+          <span>CORS &amp; Config Ops</span>
+          <span>pytest Hygiene</span>
+          <span>Rubric-Based AI Eval</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-primary btn-sm" id="drawer-copy-brief-btn">
+        Copy Judge Summary
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="drawer-jump-cover-btn">
+        Go to Cover Export
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
